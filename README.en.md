@@ -22,7 +22,7 @@ Training starts from [100 public human demonstrations](https://huggingface.co/da
 
 | Baseline | Teacher | Student |
 |:---:|:---:|:---:|
-| <img src="assets/baseline.gif" width="270" alt="The baseline misses an orange and stalls"> | <img src="assets/teacher.gif" width="270" alt="The recovery policy takes over after a stall"> | <img src="assets/student.gif" width="270" alt="The student moves all three oranges"> |
+| <img src="assets/baseline.gif" width="240" alt="The baseline misses an orange and stalls"> | <img src="assets/teacher.gif" width="240" alt="The recovery policy takes over after a stall"> | <img src="assets/student.gif" width="240" alt="The student moves all three oranges"> |
 | Misses an orange and stalls until time runs out | Stalls, then a second policy takes over and succeeds | Succeeds on the same layout as the baseline |
 
 | Policy | Success rate | Successes / trials | 95% CI |

@@ -22,7 +22,7 @@ SO-101 로봇 팔이 카메라 영상과 관절 각도만 보고 오렌지 3개�
 
 | Baseline | Teacher | Student |
 |:---:|:---:|:---:|
-| <img src="assets/baseline.gif" width="270" alt="baseline이 오렌지를 놓치고 멈추는 장면"> | <img src="assets/teacher.gif" width="270" alt="멈춘 뒤 recovery policy가 이어받는 장면"> | <img src="assets/student.gif" width="270" alt="student가 오렌지 3개를 옮기는 장면"> |
+| <img src="assets/baseline.gif" width="240" alt="baseline이 오렌지를 놓치고 멈추는 장면"> | <img src="assets/teacher.gif" width="240" alt="멈춘 뒤 recovery policy가 이어받는 장면"> | <img src="assets/student.gif" width="240" alt="student가 오렌지 3개를 옮기는 장면"> |
 | 오렌지를 놓친 뒤 끝까지 멈춰 있음 | 멈추면 다른 policy가 이어받아 성공 | Baseline과 같은 배치에서 성공 |
 
 | Policy | 성공률 | 성공 / 시행 | 95% 신뢰구간 |
