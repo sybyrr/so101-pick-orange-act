@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.vscode/
+
+# datasets, checkpoints and evaluation output (pick_orange/data holds small tables the code needs and stays in git)
+/data/
+/runs/
+/results/
+*.safetensors

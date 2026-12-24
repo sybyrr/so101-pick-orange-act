@@ -1,0 +1,31 @@
+# Main policy (Step 1 and 2): demonstrations + correction segments, front-camera augmentation, no dropout, weight EMA.
+#
+# Tasks of the dataset
+#   0  human demonstrations                       100 episodes
+#   1  pick an orange up again after a miss        94 segments
+#   2  put a carried orange down inside the plate  19
+#   3  move over the orange before closing        149
+#   4  the policy's own steps around a correction 190 used (episodes that failed in the end are left out)
+base: baseline.yaml
+dataset: data/orange_correction_dataset
+episodes: >-                   # the ones listed last in each task are held out
+  0-89,100-110,112-197,199-208,212-218,220-297,299-300,302-303,305-328,331,333,338-345,353,356-358,360,362-369,
+  372-385,388-391,394,397-398,403,406-407,411-429,432-435,439,442-448,451-455,458,461-488,490-493,497,500-502,
+  505-506,509-513,516-519,523-551,554-560,568-575,578-580,583-586,589-592,
+  90-99,111,198,209-211,219,298,301,304,329-330,332,334-337,346-352,354-355,359,361,514-515,593,596-600,608-618
+task_share:                    # share of every epoch; the correction segments (tasks 1-3) take the remaining half
+  0: 0.1707
+  4: 0.3293
+augment_cameras: [observation.images.front]
+lerobot:
+  policy.dropout: 0.0
+  ema.type: warmup             # averaged weights are saved next to the usual ones as pretrained_model_ema
+  dataset.image_transforms.enable: true
+  dataset.image_transforms.backend: gpu
+  dataset.image_transforms.gpu_compile: false
+  dataset.image_transforms.max_num_transforms: 1
+  dataset.image_transforms.tfs:
+    affine:
+      weight: 1.0
+      type: RandomAffineReflect
+      kwargs: {degrees: [-3.5, 3.5], translate: [0.07, 0.085], scale: [0.95, 1.05], interpolation: bilinear}

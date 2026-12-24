@@ -1,0 +1,18 @@
+# Recovery policy (Step 3): demonstrations + 197 segments that start in scenes where a policy had stalled (task 5).
+base: baseline.yaml
+dataset: data/orange_correction_dataset
+episodes: 0-99,619-815
+task_share:                    # the recovery segments take the other half
+  0: 0.5
+start_share: {rows: 25, share: 0.25}   # a quarter of their draws come from the first 25 frames, where the arm leaves the stall
+augment_cameras: [observation.images.front]
+lerobot:
+  dataset.image_transforms.enable: true
+  dataset.image_transforms.backend: gpu
+  dataset.image_transforms.gpu_compile: false
+  dataset.image_transforms.max_num_transforms: 1
+  dataset.image_transforms.tfs:
+    affine:
+      weight: 1.0
+      type: RandomAffineReflect
+      kwargs: {degrees: [-3.5, 3.5], translate: [0.07, 0.085], scale: [0.95, 1.05], interpolation: bilinear}

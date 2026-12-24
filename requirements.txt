@@ -1,0 +1,10 @@
+# training environment, Python 3.12 (the simulator has its own environment, see README)
+lerobot[dataset,training]==0.7.0
+torch==2.15.0
+torchvision
+numpy
+opencv-python-headless
+pandas
+pillow
+pyyaml
+pytest

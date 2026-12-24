@@ -1,0 +1,16 @@
+# ACT on the 100 human demonstrations. The other configs start from this one and list only what differs.
+dataset: data/cohab_orange
+lerobot:                       # flags of lerobot-train 0.7.0
+  dataset.repo_id: edge-inference/cohab-so101-pick-orange-dataset
+  dataset.video_backend: pyav
+  dataset.eval_split: 0.1      # the last tenth of every task is held out
+  policy.type: act
+  policy.chunk_size: 50
+  policy.n_action_steps: 25
+  policy.push_to_hub: false
+  batch_size: 8
+  num_workers: 8
+  steps: 40000
+  log_freq: 500
+  save_freq: 10000
+  eval_steps: 5000
