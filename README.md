@@ -163,7 +163,15 @@ python scripts/summarize.py results/teacher.jsonl --baseline results/baseline.js
 ```
 
 - **교정 시범:** [Google Drive](https://drive.google.com/drive/folders/1Yem5BZfYdOxKQprF07LOt2BMDU9yuZtl)에 있습니다. 직접 모으려면 [`collect.py`](sim/collect.py)와 [`build_dataset.py`](scripts/build_dataset.py)를 사용해 주세요. 공개한 데이터를 만들 때 쓴 스크립트를 정리한 코드라서, 세부 동작은 조금 다를 수 있습니다.
-- **Checkpoint:** 학습된 Teacher를 [Google Drive](https://drive.google.com/drive/folders/1PnYviNO-o-0jwwr7MsA3d3eTEQJJ1zs0)에서 받을 수 있습니다. Main policy는 `exp4-1_correction_no_dropout_ema`, recovery policy는 `exp7_stalled_scene_demos`이고 학습 seed별로 6개씩 있습니다. Zip을 풀면 나오는 `pretrained_model` 폴더를 `--policy`와 `--recovery`에 지정하고, 두 policy의 seed를 같은 번호로 맞춰 주세요. Student와 위 표의 baseline은 올리지 않았습니다.
+- **학습된 모델 사용:** 직접 학습하지 않아도 [Google Drive](https://drive.google.com/drive/folders/1PnYviNO-o-0jwwr7MsA3d3eTEQJJ1zs0)의 모델로 Teacher를 실행할 수 있습니다. 아래 zip 2개를 받아 풀고, 각 폴더의 경로를 넣어 주세요.
+  ```bash
+  # exp4-1_correction_no_dropout_ema_seed3000.zip: 평소에 움직이는 main policy
+  # exp7_stalled_scene_demos_seed3000.zip: 멈추면 이어받는 recovery policy
+  python sim/policy_server.py \
+      --policy exp4-1_correction_no_dropout_ema_seed3000/pretrained_model \
+      --recovery exp7_stalled_scene_demos_seed3000/pretrained_model
+  ```
+  모델마다 학습 seed가 다른 6개(3000~8000)가 있습니다. 표의 결과는 같은 seed끼리 짝지어 평가한 값입니다. Student와 표의 baseline 모델은 올리지 않았습니다.
 - **Policy 하나만 평가:** `policy_server.py`에서 `--recovery`를 빼면 `--policy`로 지정한 policy만 실행합니다. Baseline과 Student는 이 방법으로 평가했습니다.
 - **표의 결과:** 학습 seed 3000, 5000, 7000은 배치 seed 61000에서, 4000, 6000, 8000은 62000에서 평가했습니다.
 - **Student:** Teacher의 실행을 데이터로 만드는 코드는 [팀 저장소](https://github.com/ChanLumerico/aiku-hands/tree/5e7923e4cb42eb610801edd426ed50e81c81f305/sim)에 있습니다.
