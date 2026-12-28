@@ -163,6 +163,7 @@ python scripts/summarize.py results/teacher.jsonl --baseline results/baseline.js
 ```
 
 - **Corrections:** Available on [Google Drive](https://drive.google.com/drive/folders/1Yem5BZfYdOxKQprF07LOt2BMDU9yuZtl). To collect your own, use [`collect.py`](sim/collect.py) and [`build_dataset.py`](scripts/build_dataset.py). They are cleaned-up versions of the scripts that produced the released data, so small details may differ.
+- **Checkpoints:** The trained Teacher is available on [Google Drive](https://drive.google.com/drive/folders/1PnYviNO-o-0jwwr7MsA3d3eTEQJJ1zs0). The main policy is `exp4-1_correction_no_dropout_ema` and the recovery policy is `exp7_stalled_scene_demos`, each with 6 training seeds. Unzip them, pass the `pretrained_model` folders to `--policy` and `--recovery`, and use the same seed for both. The Student and the baseline in the table above are not included.
 - **Evaluating a single policy:** Without `--recovery`, `policy_server.py` runs only the policy given by `--policy`. The baseline and the Student were evaluated this way.
 - **Reported results:** Training seeds 3000, 5000, and 7000 were evaluated with layout seed 61000, and 4000, 6000, and 8000 with 62000.
 - **Student:** The code that turns the Teacher's runs into data is in the [team repository](https://github.com/ChanLumerico/aiku-hands/tree/5e7923e4cb42eb610801edd426ed50e81c81f305/sim).
