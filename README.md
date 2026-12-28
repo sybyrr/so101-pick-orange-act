@@ -171,7 +171,7 @@ python scripts/summarize.py results/teacher.jsonl --baseline results/baseline.js
       --policy exp4-1_correction_no_dropout_ema_seed3000/pretrained_model \
       --recovery exp7_stalled_scene_demos_seed3000/pretrained_model
   ```
-  모델마다 학습 seed가 다른 6개(3000~8000)가 있습니다. 표의 결과는 같은 seed끼리 짝지어 평가한 값입니다. Student와 표의 baseline 모델은 올리지 않았습니다.
+  모델마다 학습 seed가 다른 6개(3000~8000)가 있습니다. 표의 결과는 같은 seed끼리 짝지어 평가한 값입니다. 표의 baseline 모델 6개도 `baseline` 폴더에 있습니다. Student 모델은 올리지 않았습니다.
 - **Policy 하나만 평가:** `policy_server.py`에서 `--recovery`를 빼면 `--policy`로 지정한 policy만 실행합니다. Baseline과 Student는 이 방법으로 평가했습니다.
 - **표의 결과:** 학습 seed 3000, 5000, 7000은 배치 seed 61000에서, 4000, 6000, 8000은 62000에서 평가했습니다.
 - **Student:** Teacher의 실행을 데이터로 만드는 코드는 [팀 저장소](https://github.com/ChanLumerico/aiku-hands/tree/5e7923e4cb42eb610801edd426ed50e81c81f305/sim)에 있습니다.

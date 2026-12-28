@@ -171,7 +171,7 @@ python scripts/summarize.py results/teacher.jsonl --baseline results/baseline.js
       --policy exp4-1_correction_no_dropout_ema_seed3000/pretrained_model \
       --recovery exp7_stalled_scene_demos_seed3000/pretrained_model
   ```
-  Each model comes in 6 training seeds (3000–8000). The results in the table pair the two policies with the same seed. The Student and the baseline in the table are not included.
+  Each model comes in 6 training seeds (3000–8000). The results in the table pair the two policies with the same seed. The 6 baseline models from the table are in the `baseline` folder. The Student is not included.
 - **Evaluating a single policy:** Without `--recovery`, `policy_server.py` runs only the policy given by `--policy`. The baseline and the Student were evaluated this way.
 - **Reported results:** Training seeds 3000, 5000, and 7000 were evaluated with layout seed 61000, and 4000, 6000, and 8000 with 62000.
 - **Student:** The code that turns the Teacher's runs into data is in the [team repository](https://github.com/ChanLumerico/aiku-hands/tree/5e7923e4cb42eb610801edd426ed50e81c81f305/sim).
