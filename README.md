@@ -1,4 +1,4 @@
-# SO-101 Pick-and-Place with Imitation Learning
+# SO-101 Pick-and-Place with Imitation Learning in Simulation
 
 [![English](https://img.shields.io/badge/Language-English-blue)](README.en.md)
 [![Korean](https://img.shields.io/badge/Language-Korean-red)](README.md)
@@ -6,7 +6,9 @@
 🏆 2026년 2학기 AIKU Conference **2등 수상**
 
 SO-101 로봇 팔이 카메라 영상과 관절 각도만 보고 오렌지 3개를 접시로 옮기도록, Isaac Sim 시뮬레이션에서 ACT policy를 학습한 프로젝트입니다.
-고려대학교 딥러닝 학회 AIKU의 2026년 2학기 팀 프로젝트로, 로봇 하드웨어를 맡은 HandS와 함께 진행했습니다. 실제 로봇으로 옮기는 과정은 아직 남아 있어, 아래 결과는 모두 시뮬레이션에서 측정한 값입니다.
+고려대학교 딥러닝 학회 AIKU의 2026년 2학기 팀 프로젝트로, 로봇 하드웨어를 맡은 HandS와 함께 진행했습니다.
+
+이 repo는 시뮬레이션에서 policy를 학습하고 평가한 과정을 다루며, 아래 결과는 모두 시뮬레이션에서 측정한 값입니다. 실제 로봇으로 옮기는 단계(sim-to-real)는 별도 저장소에서 진행할 예정입니다.
 
 ## Task
 
@@ -130,7 +132,7 @@ Teacher는 policy 2개와 규칙이 필요해 실제 로봇에 쓰기에는 복�
 
 **Limitations**
 
-- **실제 로봇 성능:** 하드웨어 부품 이슈로 실제 로봇에서는 시뮬레이션의 동작을 재생하는 것까지만 확인했습니다. 실제 로봇에서의 성공률은 아직 측정하지 못했습니다.
+- **실제 로봇 성능:** 실제 로봇에서는 시뮬레이션의 동작을 재생하는 것까지만 확인했고, 성공률은 측정하지 않았습니다.
 - **남은 실패:** Teacher가 실패한 17번 중 12번은 오렌지가 팔이 닿지 않는 곳으로 튕겨 나간 경우였습니다.
 
 ## 실행법

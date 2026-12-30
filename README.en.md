@@ -1,4 +1,4 @@
-# SO-101 Pick-and-Place with Imitation Learning
+# SO-101 Pick-and-Place with Imitation Learning in Simulation
 
 [![English](https://img.shields.io/badge/Language-English-blue)](README.en.md)
 [![Korean](https://img.shields.io/badge/Language-Korean-red)](README.md)
@@ -6,7 +6,9 @@
 🏆 **2nd place** at the Fall 2026 AIKU Conference
 
 This project trains ACT policies in Isaac Sim so that an SO-101 robot arm moves three oranges onto a plate using only camera images and joint angles.
-It is a Fall 2026 team project of AIKU, the deep learning society at Korea University, carried out with HandS, who are in charge of the robot hardware. The transfer to the real robot is still in progress, so all results below were measured in simulation.
+It is a Fall 2026 team project of AIKU, the deep learning society at Korea University, carried out with HandS, who are in charge of the robot hardware.
+
+This repo covers training and evaluating the policy in simulation, and all results below were measured there. The transfer to the real robot (sim-to-real) will be carried out in a separate repository.
 
 ## Task
 
@@ -130,7 +132,7 @@ For the code, see [`sim/collect.py`](sim/collect.py) and [`sim/experts/`](sim/ex
 
 **Limitations**
 
-- **Real robot:** Because of a hardware component issue, we have only confirmed on the real robot that motions from simulation can be replayed. The success rate on the real robot has not been measured yet.
+- **Real robot:** On the real robot, we have only confirmed that motions from simulation can be replayed. The success rate there was not measured.
 - **Remaining failures:** In 12 of the Teacher's 17 failures, an orange bounced to a place the arm cannot reach.
 
 ## Usage
